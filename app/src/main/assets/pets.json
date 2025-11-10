@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "nombre": "Maki",
+    "tipo": "Gato",
+    "edad": 2
+  },
+  {
+    "id": 2,
+    "nombre": "Tito",
+    "tipo": "Perro",
+    "edad": 8
+  },
+  {
+    "id": 3,
+    "nombre": "Oliva",
+    "tipo": "Perro",
+    "edad": 12
+  }
+]
