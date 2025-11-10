@@ -13,13 +13,11 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-// Represents the permanent state of the screen
 data class PetListUiState(
     val pets: List<Pet> = emptyList(),
     val isLoading: Boolean = false
 )
 
-// Represents one-time events
 sealed class UiEvent {
     data class ShowSnackbar(val message: String) : UiEvent()
 }
@@ -36,13 +34,11 @@ class PetListViewModel(private val repository: PetRepository) : ViewModel() {
     val dataSource: StateFlow<String> = _dataSource
 
     init {
-        // Collect updates from the repository's flow and update the UI state
         viewModelScope.launch {
             repository.petsFlow.collect { pets ->
                 _uiState.update { it.copy(pets = pets) }
             }
         }
-        // Trigger the initial load
         loadPets()
     }
 

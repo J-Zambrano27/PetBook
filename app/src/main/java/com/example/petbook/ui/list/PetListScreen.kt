@@ -50,7 +50,6 @@ fun PetListScreen(viewModel: PetListViewModel, onPetClick: (Int) -> Unit) {
     var showMenu by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
 
-    // Collect events for showing snackbars
     LaunchedEffect(key1 = true) {
         viewModel.eventFlow.collectLatest { event ->
             when (event) {

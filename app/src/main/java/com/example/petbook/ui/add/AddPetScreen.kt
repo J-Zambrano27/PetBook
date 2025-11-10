@@ -125,7 +125,7 @@ fun AddPetScreen(viewModel: AddPetViewModel, onBackClick: () -> Unit) {
                         }
                         else -> {
                             errorMessage = null
-                            showConfirmationDialog = true // Show confirmation dialog
+                            showConfirmationDialog = true
                         }
                     }
                 },
